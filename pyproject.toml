@@ -1,7 +1,7 @@
 [project]
 name = "comfyui-adn-image-processing"
-description = "Image processing custom nodes for ComfyUI (ADN)"
-version = "1.0.5"
+description = "A modular suite of ComfyUI custom nodes for non-destructive color grading, tonal correction, batch processing, VLM-assisted enhancement, and metadata management."
+version = "1.0.0"
 license = { file = "LICENSE" }
 dependencies = [] # e.g., ["numpy", "opencv-python", "soundfile", "av"] if you use external libraries
 
