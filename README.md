@@ -1,63 +1,61 @@
 # ComfyUI ADN Image Processing
 
-A modular suite of custom nodes for **ComfyUI** designed for Image Restoration & Color Grading applying non-destructive tonal, color, and AI-assisted restoration adjustments.
+A modular suite of **ComfyUI** custom nodes built for non-destructive image correction, color grading, and AI-assisted restoration. Check each node's info panel directly inside the ComfyUI interface for full documentation and details.
 
 <br>
 
-## Overview
+### 1. Single Image Processing
 
 **Nodes:** `Image Processing (ADN)`
 
-Load single images from `input`, `output`, or custom directories\* with automatic EXIF orientation handling. Perform standard tonal and color adjustments (*exposure, brightness, contrast, gamma, saturation, sharpness, and RGB balance*) directly within your workflow.
+Load single images directly from your `input` or `output` directories and apply standard tonal and color adjustments (*exposure, brightness, contrast, gamma, saturation, sharpness, and RGB balance*) inside your workflow. It also preserves source file metadata in the saved output, with an option to embed the workflow.
 
 <br>
 
 <p align="center">
-  <img src="./docs/basic%20image%20correction.jpg?raw=true" width="500" alt="Basic Image Correction" />
+  <img src="./docs/corrections.jpg?raw=true" width="500" alt="Image Correction" />
 </p>
 
 ---
 
-### 2. Batch Image Processing & Saving
+### 2. Batch Processing & Automated Correction Pipeline
 
-**Nodes:** `Batch Image Loader (ADN)`, `Image Saver (ADN)`
+**Nodes:** `Image Correction Calculator (ADN)`, `Image Metrics (ADN)`
 
-Iterate through image directories sequentially or in batches, apply consistent processing pipelines across all files, and export results in `PNG`, `JPEG`, or `WebP`. Features include customizable naming tokens, dynamic subfolder routing, non-destructive dry-run previewing, and optional ComfyUI workflow embedding for drag-and-drop retrieval.
+Use the **Batch Image Loader** node to iterate through directories sequentially (`TEST` mode) or in full batches (`BATCH` mode), applying consistent processing pipelines across all files. Export results in `PNG`, `JPEG`, or `WebP` formats with preserved metadata, customizable naming tokens, dynamic subfolder routing, non-destructive dry-run previews, and optional ComfyUI workflow embedding for drag-and-drop retrieval.
 
-<p align="center">
-  <img src="./docs/batch%20image%20correction.jpg?raw=true" width="500" alt="Batch Image Correction" />
-</p>
+How the Nodes Work Together:
 
----
+- **Image Metrics:** Analyzes and computes the current visual values of the source image.
+- **Image Correction Calculator:** Determines the optimal adjustments needed for better rendering. It can also ingest output from a Vision-Language Model (VLM, such as Ollama) for content-aware parameter correction.
+- **Image Processing:** Receives the calculated adjustments and applies them non-destructively to the image.
 
-### 3. Automated Image Restoration & AI Workflows
+**Image Saver:** Exports the final image while preserving existing metadata and optionally embedding the workflow.
 
-**Nodes:** `Image Correction Calculator (ADN)`, `Image Processing (ADN)`
-
-Combine objective pixel statistics (*radiometric luminance, percentile levels, RGB balance, Laplacian sharpness, and saturation*) with optional Vision-Language Model (VLM) scene diagnostics. The calculator outputs 13 clamped restoration parameters in JSON format—covering exposure, 6-axis color balance, CLAHE local contrast, denoising, and black/white clipping thresholds—with semantic safeguards for skin tones, sky, and water.
-
-* **Slide Restoration Workflow ([`ADN_Batch_Image_Processing.json`](./workflows/ADN_Batch_Image_Processing.json)):** Combines batch loading, automated correction, VLM description, geolocation, metadata tagging, and saving.
-
-  <p align="center">
-    <img src="./docs/batch%20image%20processing.jpg?raw=true" width="500" alt="Batch Slide Restoration Workflow" />
-  </p>
-
-* **B&W Photo Colorization Workflow ([`ADN_Slide_Restoration_Krea.json`](./workflows/ADN_Slide_Restoration_Krea.json)):** Combines AI color regeneration (Krea2 Edit) with batch loading, tonal correction, geolocation, and metadata injection.
-
-  <p align="center">
-    <img src="./docs/image%20colorisation.jpg?raw=true" width="500" alt="Image Colorization Workflow" />
-  </p>
-
----
+> **Example Workflow:** Refer to `ADN_Batch_Image_Processing.json` for a complete implementation example using a VLM.
 
 <br>
+
+<p align="center">
+  <img src="./docs/batch-optimisation.jpg?raw=true" width="500" alt="Image Correction" />
+</p>
+
+---
+
+
 
 ## Installation
 
-### Via ComfyUI-Manager (Recommended)
+### Via ComfyUI-Manager
+
+First, check if the nodes are available via **ComfyUI Manager**.
+
+ If not, follow the manual installation steps below:
+
+### Via ComfyUI-Manager GIT URL
 
 1. Open **ComfyUI-Manager** from the main ComfyUI menu.
-2. Click **Install via Git URL** *(if enabled in your Manager settings)*.
+2. Click **Install via Git URL** *(shall be enabled in your Manager settings)*.
 3. Paste the repository URL, install, and restart ComfyUI.
 
 ### Manual Installation
@@ -76,6 +74,8 @@ Combine objective pixel statistics (*radiometric luminance, percentile levels, R
    pip install -r requirements.txt
    ```
 4. Restart ComfyUI.
+
+   
 
 > **Important – Upgrading:**  
 > In-place updates are not supported. To upgrade to a newer version, delete the existing extension folder inside `custom_nodes` and perform a fresh installation.
