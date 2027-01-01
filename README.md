@@ -42,15 +42,13 @@ How the Nodes Work Together:
 
 ---
 
-
-
 ## Installation
 
 ### Via ComfyUI-Manager
 
 First, check if the nodes are available via **ComfyUI Manager**.
 
- If not, follow the manual installation steps below:
+ If not, try the GIT URL or the manual installation steps below:
 
 ### Via ComfyUI-Manager GIT URL
 
@@ -75,7 +73,5 @@ First, check if the nodes are available via **ComfyUI Manager**.
    ```
 4. Restart ComfyUI.
 
-   
-
 > **Important – Upgrading:**  
-> In-place updates are not supported. To upgrade to a newer version, delete the existing extension folder inside `custom_nodes` and perform a fresh installation.
+> GIT or manual installation updating is not supported. To upgrade to a newer version, delete the existing extension folder inside `custom_nodes` and perform a fresh installation.
